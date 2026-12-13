@@ -24,6 +24,17 @@ and posts a reminder to Discord **3 days before** each date starts, and again
   in `sent_reminders.json`. If the bot misses a day, it still catches up on
   anything coming up in the next 3 days.
 
+## Runs automatically
+
+A GitHub Actions workflow ([`.github/workflows/daily.yml`](.github/workflows/daily.yml))
+runs the bot every morning at 13:00 UTC (8 a.m. Toronto time in winter). After
+each run it commits the updated `sent_reminders.json` back to the repo, so the
+next run knows what was already posted. You can also start a run by hand from
+the **Actions** tab with **Run workflow**.
+
+To use it in your own copy, add your webhook URL as a repository secret named
+`DISCORD_WEBHOOK_URL` (**Settings → Secrets and variables → Actions**).
+
 ## Example
 
 > **Ends Soon: Fall Term Undergraduate Examination Period**
@@ -35,6 +46,7 @@ and posts a reminder to Discord **3 days before** each date starts, and again
 ## Built with
 
 - Python 3.14
+- GitHub Actions: runs the bot every morning
 - [requests](https://pypi.org/project/requests/): downloads the page and sends messages to Discord
 - [Beautiful Soup](https://pypi.org/project/beautifulsoup4/): reads the HTML table
 - [python-dotenv](https://pypi.org/project/python-dotenv/): loads the webhook URL from `.env`
@@ -67,7 +79,6 @@ and posts a reminder to Discord **3 days before** each date starts, and again
 
 ## Plans
 
-- Run automatically every morning with GitHub Actions
 - Detect when TMU adds or changes a date
 - Become a full Discord bot with slash commands such as `/dates`, `/deadline` and `/courses`
 
